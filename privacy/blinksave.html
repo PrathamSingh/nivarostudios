@@ -119,6 +119,9 @@ is not copied to your Google Drive either.</p>
       the Today screen when you open it instead of arriving as notifications.</li>
   <li><strong>Advertising ID</strong> in the Google Play version, added by the AdMob SDK
       (see below).</li>
+  <li><strong>Billing</strong> in the Google Play version, which lets the Play Store show
+      you the one-time purchase that removes ads. It gives the app no access to your
+      payment details.</li>
 </ul>
 <p>BlinkSave requests <strong>no</strong> storage, camera, microphone, location or contacts
 permission. Choosing a folder to export into, or a file to restore from, uses Android's own
@@ -145,7 +148,8 @@ advertising ID in your phone's own settings.</p>
 <div class="callout">
   <p><strong>Versions of this app distributed outside Google Play contain no advertising at
   all.</strong> Those builds do not include the advertising ID permission and never contact
-  AdMob.</p>
+  AdMob. They also request no billing permission and offer no purchase, because there is
+  nothing in them to pay to remove.</p>
 </div>
 <p>Learn how Google uses data from apps that use its services:
 <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
@@ -155,6 +159,10 @@ advertising ID in your phone's own settings.</p>
 Google Play. BlinkSave never sees your name, card or billing address. The purchase is tied to
 your Google account rather than to any account with us, which is why it can be restored on a
 new phone without you signing in to anything of ours.</p>
+<p>The only thing the app keeps on your device is a yes-or-no setting recording whether ads
+are switched off. No receipt, order number or payment token is stored, and nothing about the
+purchase is sent anywhere by us. When the app opens it asks Google Play whether the purchase
+is still valid, so a refund turns the ads back on.</p>
 
 <h2>Exporting your library</h2>
 <p>The export feature writes your items, notes, collections and saved images into a folder
