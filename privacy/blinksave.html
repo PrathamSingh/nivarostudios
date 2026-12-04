@@ -80,6 +80,9 @@ back when you asked for them. This policy explains what happens to your informat
   <li>Link previews are <strong>switched off by default</strong>. If you turn them on, the app
       asks each page you save for its preview picture — that one request reaches the website,
       and nothing about you goes with it.</li>
+  <li>Voice search is optional and runs <strong>entirely on your phone</strong>. Your voice is
+      never sent anywhere, and the microphone button is hidden on phones that cannot do it
+      on-device.</li>
   <li>Notifications are optional. The app works fully if you refuse them.</li>
   <li>Because your library is only on your phone, uninstalling the app deletes it. The app
       can export everything to a folder you choose.</li>
@@ -119,6 +122,24 @@ alongside the item. The app records when a page has no preview picture so it doe
 that page again.</p>
 <p>Turning the switch off stops all of it immediately. Previews already fetched stay on your
 phone; no new requests are made.</p>
+
+<h2>Voice search and the microphone</h2>
+<p>The Search screen has a microphone button for dictating a search instead of typing it.</p>
+<p><strong>It runs on your phone, not on a server.</strong> Android has two speech recognisers:
+one built into the phone and one that uploads the audio to Google. BlinkSave uses only the
+first, and it does not fall back to the second. On a phone with no on-device recogniser, the
+microphone button is not shown at all rather than quietly using the network one.</p>
+<p><strong>Your voice is never recorded or stored.</strong> No audio file is written. The
+sound exists only inside the phone's own recogniser for as long as it takes to turn into
+words, and only the resulting text reaches BlinkSave — where it goes into the search box and
+nowhere else.</p>
+<p><strong>Permission is asked the first time you press the button</strong>, not when the app
+starts. If you refuse, everything else works exactly as before; the search box still accepts
+typing. You can withdraw it at any time in Android's Settings, under Apps &rarr; BlinkSave
+&rarr; Permissions.</p>
+<p>The app requests <code>RECORD_AUDIO</code> for this, which is why "Microphone" appears in
+the app's permission list on Google Play. It is used for nothing else — there is no recording
+feature, no background listening, and no audio in any export.</p>
 
 <h2>What BlinkSave cannot and does not do</h2>
 <p>These are limits built into the app, not promises about intent:</p>
