@@ -62,7 +62,7 @@
 
 <h1>BlinkSave — Privacy Policy</h1>
 <p class="meta">
-  <strong>Effective date:</strong> 4 December 2026<br>
+  <strong>Effective date:</strong> 5 December 2026<br>
   <strong>Contact:</strong> <a href="mailto:support@nivarostudios.com">support@nivarostudios.com</a>
 </p>
 
@@ -83,6 +83,8 @@ back when you asked for them. This policy explains what happens to your informat
   <li>Voice search is optional and runs <strong>entirely on your phone</strong>. Your voice is
       never sent anywhere, and the microphone button is hidden on phones that cannot do it
       on-device.</li>
+  <li>The words in a saved screenshot are read <strong>on your phone</strong> so that search
+      can find them. The picture is never uploaded. This can be switched off.</li>
   <li>Notifications are optional. The app works fully if you refuse them.</li>
   <li>Because your library is only on your phone, uninstalling the app deletes it. The app
       can export everything to a folder you choose.</li>
@@ -97,7 +99,10 @@ back when you asked for them. This policy explains what happens to your informat
       "when cooking" answer you give at save time.</li>
   <li><strong>Which items the app has shown you</strong>, so it does not show the same thing
       repeatedly.</li>
-  <li><strong>Preferences</strong>, such as whether you have seen the introduction.</li>
+  <li><strong>Text read out of a screenshot</strong>, when that is switched on. It is read on
+      your phone and kept beside the image.</li>
+  <li><strong>Preferences</strong>, such as whether you have seen the introduction and whether
+      you chose light or dark.</li>
 </ul>
 <p>None of this is sent anywhere. Android's Auto Backup is switched off for this app, so it
 is not copied to your Google Drive either.</p>
@@ -140,6 +145,28 @@ typing. You can withdraw it at any time in Android's Settings, under Apps &rarr;
 <p>The app requests <code>RECORD_AUDIO</code> for this, which is why "Microphone" appears in
 the app's permission list on Google Play. It is used for nothing else — there is no recording
 feature, no background listening, and no audio in any export.</p>
+
+<h2>Reading the words in a screenshot</h2>
+<p>When you save a screenshot, BlinkSave reads the words in it so that searching your library
+finds them. Without this, a screenshot is the one thing in your library with nothing to search
+for &mdash; no title, no address, no note.</p>
+<p><strong>The picture is never uploaded.</strong> The reading happens on your phone. The
+recogniser is provided by Google Play Services, which is already part of Android on most
+phones; the first time the feature is used, Play Services may download the recogniser itself.
+That is software arriving on your phone, not your picture leaving it. On a phone without
+Google Play Services the feature is simply unavailable, and nothing is read.</p>
+<p><strong>Only the text is kept</strong>, stored alongside the image in the same local
+database as everything else, and shown on the item's screen under its own heading so you can
+always see what was read. It is included in an export, because it is part of what you saved.</p>
+<p><strong>It reads the Latin alphabet.</strong> Hindi and other Indian languages typed in
+Latin letters are read normally; text written in Devanagari or another non-Latin script is not.</p>
+<p><strong>You can switch it off</strong> in Settings &rarr; Saving &rarr; Read text in
+screenshots. Screenshots saved while it is off are left exactly as they came, and are not read
+later.</p>
+
+<h2>Choosing light or dark</h2>
+<p>The app follows your phone's light or dark setting unless you choose otherwise in Settings.
+That choice is stored on this phone as a single word and is not information about you.</p>
 
 <h2>What BlinkSave cannot and does not do</h2>
 <p>These are limits built into the app, not promises about intent:</p>
