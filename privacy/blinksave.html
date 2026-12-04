@@ -78,11 +78,12 @@ back when you asked for them. This policy explains what happens to your informat
   <li>The free version shows one ad from Google AdMob, which receives some device data as
       described below.</li>
   <li>Link previews are <strong>switched off by default</strong>. If you turn them on, the app
-      asks each page you save for its preview picture — that one request reaches the website,
-      and nothing about you goes with it.</li>
+      asks each page you save for its preview picture. That one request reaches the website,
+      which sees your IP address and the time, exactly as it would if you tapped the link
+      yourself &mdash; nothing you saved goes with it.</li>
   <li>Voice search is optional and runs <strong>entirely on your phone</strong>. Your voice is
-      never sent anywhere, and the microphone button is hidden on phones that cannot do it
-      on-device.</li>
+      never sent anywhere. On a phone that cannot do it on-device the button is shown
+      struck through and explains why, rather than being used over the network.</li>
   <li>The words in a saved screenshot are read <strong>on your phone</strong> so that search
       can find them. The picture is never uploaded. This can be switched off.</li>
   <li>Notifications are optional. The app works fully if you refuse them.</li>
@@ -133,7 +134,9 @@ phone; no new requests are made.</p>
 <p><strong>It runs on your phone, not on a server.</strong> Android has two speech recognisers:
 one built into the phone and one that uploads the audio to Google. BlinkSave uses only the
 first, and it does not fall back to the second. On a phone with no on-device recogniser, the
-microphone button is not shown at all rather than quietly using the network one.</p>
+microphone button is shown struck through, and pressing it explains that this phone would
+have to send the audio to a server and that BlinkSave will not do that &mdash; rather than
+quietly using the network recogniser, and rather than vanishing with no explanation.</p>
 <p><strong>Your voice is never recorded or stored.</strong> No audio file is written. The
 sound exists only inside the phone's own recogniser for as long as it takes to turn into
 words, and only the resulting text reaches BlinkSave — where it goes into the search box and
