@@ -186,7 +186,7 @@ That choice is stored on this phone as a single word and is not information abou
 
 <h2>Permissions</h2>
 <ul>
-  <li><strong>Internet.</strong> Used to show ads, and to fetch the title of a link you
+  <li><strong>Internet.</strong> Used to show ads, and &mdash; only if you switch on link previews, which are off when you install &mdash; to fetch the preview picture of a link you
       saved. The contents of your library are never sent.</li>
   <li><strong>Notifications</strong> (optional, Android 13 and later). Asked for only after
       you first tell the app to bring something back at a particular time &mdash; never on
@@ -198,7 +198,7 @@ That choice is stored on this phone as a single word and is not information abou
       you the one-time purchase that removes ads. It gives the app no access to your
       payment details.</li>
 </ul>
-<p>BlinkSave requests <strong>no</strong> storage, camera, microphone, location or contacts
+<p>BlinkSave requests <strong>no</strong> storage, camera, location or contacts
 permission. Choosing a folder to export into, or a file to restore from, uses Android's own
 file picker, which grants access to only what you pick.</p>
 
@@ -241,9 +241,11 @@ is still valid, so a refund turns the ads back on.</p>
 
 <h2>Exporting your library</h2>
 <p>The export feature writes your items, notes, collections and saved images into a folder
-you choose on your device. <strong>That file is not encrypted.</strong> Anyone who can open it
-can read everything you saved, so keep it where you would keep your own documents. Nothing is
-uploaded as part of an export.</p>
+you choose on your device. You may give that file a password, in which case it is encrypted
+with scrypt and XChaCha20-Poly1305 and cannot be read without it. <strong>Without a password
+it is not encrypted</strong>, and anyone who can open it can read everything you saved, so keep
+it where you would keep your own documents. <strong>The saved images written beside it are
+never encrypted</strong>, with or without a password. Nothing is uploaded as part of an export.</p>
 
 <h2>Security</h2>
 <p>Your library is stored in the app's private storage, which other apps on an ordinary phone
