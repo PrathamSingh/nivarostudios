@@ -1003,6 +1003,35 @@ html.js .reveal.in {
 .tint-dubai { --tint: rgba(228,0,43,0.13); --glyph-bg: linear-gradient(135deg,#E4002B,#00A551); }
 .tint-dayvault { --tint: rgba(108,92,231,0.13); --glyph-bg: linear-gradient(135deg,#6C5CE7,#FF6B9D); }
 .tint-citizenready { --tint: rgba(27,110,60,0.13); --glyph-bg: linear-gradient(135deg,#1B6E3C,#2ECC71); }
+.tint-blinksave { --tint: rgba(61,220,132,0.14); --glyph-bg: linear-gradient(135deg,#0B1F17,#3DDC84); }
+
+/* --- availability badge on an app card ------------------------------------
+   The site lists every app the studio has built, but only one has been
+   submitted to a store. Without this, a visitor reads twelve cards as twelve
+   things they can install, taps a card, and finds nothing. The badge is the
+   honest answer and costs one line per card. */
+.app .status {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 1.9em;
+  margin: 0 0 10px;
+  padding: 0 9px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+.app .status.next {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
 
 .mt-lg { margin-top: 28px; }
 .mt-xl { margin-top: 40px; }
