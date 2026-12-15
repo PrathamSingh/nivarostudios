@@ -1,0 +1,33 @@
+# This repo is public and serves nivarostudios.com directly: anything committed
+# here is published to the internet. Keep that in mind before adding a file.
+
+# macOS / editor noise
+.DS_Store
+._*
+.AppleDouble
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Nothing secret should ever exist in this repo, but these patterns are the
+# usual way one arrives by accident. Ignored so a stray `git add -A` cannot
+# publish them.
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+credentials.json
+secrets.*
+service-account*.json
+
+# Local scratch and backups
+*.bak
+*.orig
+*.tmp
+/tmp/
+node_modules/
