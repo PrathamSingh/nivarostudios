@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="home">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -211,13 +211,13 @@
         <rect width="100" height="100" rx="24" fill="url(#bg)"/>
         <path d="M30 72V28h9l22 29V28h9v44h-9L39 43v29z" fill="white"/>
       </svg>
-      Nivaro Studios
+      <span class="mark-text">Nivaro Studios</span>
     </a>
 
     <nav>
       <a class="navlink" href="#apps">Apps</a>
       <a class="navlink" href="#how" data-optional>How we build</a>
-      <a class="navlink" href="#contact">Contact</a>
+      <a class="navlink" href="#contact" data-narrow-hide>Contact</a>
       <a class="coffee" href="support.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -584,7 +584,8 @@
         helps us fix things faster.
       </p>
       <a class="btn btn-primary" href="mailto:support@nivarostudios.com">
-        support@nivarostudios.com
+        <!-- wbr: break after the @ rather than mid-domain when the button wraps -->
+        support@<wbr>nivarostudios.com
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>

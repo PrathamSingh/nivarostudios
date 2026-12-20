@@ -221,7 +221,13 @@ footer.site a { color: var(--muted); }
 
 /* ================================================================= home page */
 
-.home { --page-pad: 24px; }
+/*
+ * Lives on :root, not on .home. The top bar and .shell are shared by every
+ * page, but this was scoped to the home page's <main>, so everywhere else
+ * `padding: 0 var(--page-pad)` resolved to zero and the bar ran to the
+ * window edge. Invisible at 1600px, obvious at 1100.
+ */
+:root { --page-pad: 24px; }
 
 .shell {
   max-width: 1080px;
@@ -269,6 +275,42 @@ footer.site a { color: var(--muted); }
 }
 
 .mark svg { display: block; border-radius: 9px; }
+
+/*
+ * App detail pages run a 1180px column; the shared bar is 1080px, so the
+ * header sat 50px inside the hero on both sides and read as a second,
+ * narrower grid sitting on top of the page.
+ */
+.topbar-wide .topbar-inner {
+  max-width: var(--ap-shell);
+  padding-block: 10px;
+  padding-inline: clamp(18px, 4vw, 32px);
+}
+
+.topbar-wide nav { gap: 10px; }
+
+/* One rail around the links, so the group reads as a single control. */
+.topbar-wide .navpills {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  /* --surface over --bg is only #f7f7f8 on #ffffff, so the rail needs the
+     stronger border to read as a control rather than as a smudge. */
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.topbar-wide .navpills .navlink {
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.topbar-wide .navpills .navlink:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
 
 .topbar nav {
   margin-left: auto;
@@ -322,6 +364,44 @@ footer.site a { color: var(--muted); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
   :root:not([data-theme="light"]) .theme-toggle .sun { display: none; }
+}
+
+/*
+ * Below 430px the bar did not fit. The wordmark, two links, the coffee icon
+ * and the theme toggle came to 411px of content inside a 390px phone, so
+ * every page scrolled sideways by 21px — on the home page this predates the
+ * app pages and was there from the start.
+ *
+ * Contact is a jump to a section further down this same page and is repeated
+ * in the footer, so it is the one item that costs a visitor nothing to drop.
+ */
+@media (max-width: 430px) {
+  .navlink[data-narrow-hide] { display: none; }
+  .topbar nav { gap: 2px; }
+  .navlink { padding: 8px 9px; }
+}
+
+/*
+ * Smallest phones still in use, and WCAG 1.4.10 Reflow, which asks that
+ * nothing need horizontal scrolling at 320px. Tightening the padding alone
+ * left 12px over, so the wordmark collapses to the logo tile here.
+ *
+ * Hidden visually, not removed: clip-path keeps "Nivaro Studios" in the
+ * accessibility tree, so the link still announces itself. `display: none`
+ * would leave a link whose only content is an aria-hidden <svg> — a link
+ * with no name at all.
+ */
+@media (max-width: 380px) {
+  :root { --page-pad: 14px; }
+
+  .mark-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
 }
 
 @media (max-width: 640px) {
@@ -456,6 +536,15 @@ footer.site a { color: var(--muted); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  /*
+   * The contact button's label is one unbreakable token —
+   * support@nivarostudios.com — so its min-content width is wider than the
+   * card holding it on a 320px phone. The card clips overflow, which cut the
+   * arrow clean off. Let the button stop at the card's edge and let the
+   * address wrap inside it.
+   */
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 12px 22px;
   border-radius: 12px;
   border: 1px solid var(--border);
@@ -804,7 +893,7 @@ html.js .reveal.in {
   h1 { font-size: 1.55rem; }
   header.site { padding: 28px 0 22px; margin-bottom: 30px; }
   th, td { padding: 8px 9px; }
-  .home { --page-pad: 18px; }
+  :root { --page-pad: 18px; }
   /* The wordmark wrapped to two lines and squashed the bar. */
   .mark { font-size: 0.97rem; gap: 8px; }
   .mark svg { width: 26px; height: 26px; }
@@ -1435,8 +1524,9 @@ html.js .reveal.in {
        it blocks them silently (see scripts/check.mjs).
    ========================================================================= */
 
+:root { --ap-shell: 1180px; }
+
 .app-page {
-  --ap-shell: 1180px;
   --gap: clamp(28px, 5vw, 72px);
 
   /*
@@ -1453,7 +1543,16 @@ html.js .reveal.in {
   overflow-x: clip;
 }
 
-.app-page .ap-shell {
+/*
+ * Deliberately unscoped. The first version was `.app-page .ap-shell`, which
+ * meant the footer — a sibling of <main>, not a child — matched nothing and
+ * lost its column entirely.
+ *
+ * Never combine this class with a rule that sets the `margin` or `padding`
+ * shorthand: both reset the centring above without warning. Put the shell on
+ * its own wrapper element instead.
+ */
+.ap-shell {
   width: 100%;
   max-width: var(--ap-shell);
   margin-inline: auto;
@@ -1464,35 +1563,74 @@ html.js .reveal.in {
 
 /* --- page chrome --- */
 
-.app-page .crumb {
+/*
+ * Breadcrumb.
+ *
+ * It now sits inside the hero rather than above it, so it shares the hero's
+ * wash and lines up with the headline instead of hanging off the left edge
+ * of the window. The shell is a child <div>, because this rule sets
+ * `padding` and would otherwise wipe the shell's own padding-inline.
+ */
+.crumb { padding: 18px 0 0; font-size: 0.8rem; }
+
+.crumb ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
   align-items: center;
-  margin: 0;
-  padding: 18px 0 0;
-  font-size: 0.82rem;
-  color: var(--muted);
+  gap: 1px;
+  /* Pulled left by the chip's own padding so the first item's icon sits on
+     the content edge, in line with the headline below it, rather than 11px
+     inside it. Optical alignment, not a measured one. */
+  margin: 0 0 0 -11px;
+  padding: 0;
+  list-style: none;
 }
-/* Padded to clear the 24px minimum target size; 16px of text alone did not. */
-.app-page .crumb a {
+
+.crumb li { display: flex; align-items: center; }
+
+.crumb a,
+.crumb-here {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  color: var(--muted);
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
-.app-page .crumb a:hover { color: var(--accent); text-decoration: underline; }
-.app-page .crumb li { list-style: none; }
-.app-page .crumb ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
-.app-page .crumb [aria-current] { color: var(--text); }
+
+.crumb a {
+  color: var(--muted);
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.crumb a:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+
+.crumb a:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.crumb a svg { opacity: 0.7; }
+
+/* The page you are on is stated, not linked — so it is styled as a label. */
+.crumb-here {
+  color: var(--text);
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.crumb-sep { color: var(--muted); opacity: 0.45; }
+.crumb-sep svg { display: block; }
 
 /* --- hero --- */
 
 .app-page .ap-hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(28px, 6vw, 72px) 0 clamp(40px, 7vw, 96px);
+  padding: 0 0 clamp(40px, 7vw, 96px);
 }
 
 /*
@@ -1516,6 +1654,7 @@ html.js .reveal.in {
 .app-page .ap-hero-copy { min-width: 0; }
 
 .app-page .ap-hero-grid {
+  margin-top: clamp(22px, 5vw, 58px);
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: var(--gap);
@@ -1644,10 +1783,26 @@ html.js .app-page .ap-eyebrow .ap-dot { animation: apPulse 2.4s ease-in-out infi
 
 .app-page .phone {
   position: relative;
-  width: min(300px, 78vw);
+  /*
+   * content-box, deliberately. The width below is the SCREEN, and the
+   * aspect-ratio applies to it, so the 9:20 capture fills the glass with
+   * nothing cropped. With the default border-box the frame would eat into
+   * the ratio and `object-fit: cover` would quietly shave the sides off
+   * every screenshot.
+   */
+  box-sizing: content-box;
+  width: min(332px, 76vw);
   margin-inline: auto;
-  border: 9px solid #15151a;
-  border-radius: 38px;
+  /*
+   * Thicker on the left and right than top and bottom. A real handset has a
+   * metal band down each side, and with equal 9px borders the whole device
+   * came out narrower than any phone actually is. Screen 332 + 26 = 358 wide
+   * against 758 tall reads as 0.47 — an iPhone Pro Max body is 0.477.
+   */
+  border: 10px solid #15151a;
+  border-left-width: 13px;
+  border-right-width: 13px;
+  border-radius: 46px;
   background: #15151a;
   box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
   overflow: hidden;
@@ -1660,7 +1815,7 @@ html.js .app-page .ap-eyebrow .ap-dot { animation: apPulse 2.4s ease-in-out infi
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 29px;
+  border-radius: 34px;
 }
 
 /* The notch. Purely decorative, so it is not in the document. */
@@ -2107,4 +2262,78 @@ html.js .app-page .words.in .w:nth-child(n+10) { animation-delay: 495ms; }
   .app-page .b-primary:hover,
   .app-page .b-ghost:hover,
   .app-page .panel:hover { transform: none; }
+}
+
+
+/* ============================================================
+   App detail page — closing footer
+
+   The old one was a single left-aligned line inside a container class that
+   no longer matched anything, so it had no column and no weight. A page
+   that spends 500 lines earning trust should not end on an orphan line.
+   ============================================================ */
+
+.ap-footer {
+  margin-top: clamp(40px, 6vw, 72px);
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 42%, transparent);
+  padding: clamp(34px, 5vw, 56px) 0 clamp(24px, 4vw, 38px);
+  text-align: center;
+}
+
+.ap-footer-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 680;
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.ap-footer-mark svg { display: block; border-radius: 9px; }
+
+.ap-footer-line {
+  max-width: 46ch;
+  margin: 6px auto 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.ap-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 18px;
+}
+
+.ap-footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.ap-footer-nav a:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+
+.ap-footer-nav a:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+.ap-footer-legal {
+  margin: 24px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
 }

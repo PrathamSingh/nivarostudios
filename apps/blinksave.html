@@ -112,7 +112,7 @@
 </head>
 <body>
 
-<header class="topbar" id="topbar">
+<header class="topbar topbar-wide" id="topbar">
   <div class="topbar-inner">
     <a class="mark" href="/">
       <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
@@ -122,12 +122,14 @@
         <rect width="100" height="100" rx="24" fill="url(#bg)"/>
         <path d="M30 72V28h9l22 29V28h9v44h-9L39 43v29z" fill="white"/>
       </svg>
-      Nivaro Studios
+      <span class="mark-text">Nivaro Studios</span>
     </a>
     <nav>
-      <a class="navlink" href="/#apps">All apps</a>
-      <a class="navlink" href="#demo" data-optional>Demo</a>
-      <a class="navlink" href="../privacy/blinksave.html" data-optional>Privacy</a>
+      <div class="navpills">
+        <a class="navlink" href="/#apps">All apps</a>
+        <a class="navlink" href="#demo" data-optional>Demo</a>
+        <a class="navlink" href="../privacy/blinksave.html" data-optional>Privacy</a>
+      </div>
       <button class="theme-toggle" id="theme" type="button" aria-label="Switch between light and dark">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"/>
@@ -143,18 +145,29 @@
 
 <main class="app-page">
 
-<nav class="ap-shell crumb" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="/">Nivaro Studios</a></li>
-    <li aria-hidden="true">&rsaquo;</li>
-    <li><a href="/#apps">Apps</a></li>
-    <li aria-hidden="true">&rsaquo;</li>
-    <li aria-current="page">BlinkSave</li>
-  </ol>
-</nav>
-
 <!-- ============================ hero ============================ -->
 <section class="ap-hero">
+
+  <nav class="crumb" aria-label="Breadcrumb">
+    <div class="ap-shell">
+      <ol>
+        <li>
+          <a href="/">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.6 12 3.4l9 7.2"/><path d="M5.6 9.6V20h12.8V9.6"/>
+            </svg>
+            Nivaro Studios
+          </a>
+        </li>
+        <li class="crumb-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li class="crumb-sep" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></li>
+        <li><span class="crumb-here" aria-current="page">BlinkSave</span></li>
+      </ol>
+    </div>
+  </nav>
+
   <div class="ap-shell ap-hero-grid">
     <div class="ap-hero-copy">
       <p class="ap-eyebrow"><span class="ap-dot"></span> Live on Google Play since 15 December 2026</p>
@@ -201,12 +214,14 @@
 
 <!-- ============================ stats ============================ -->
 <section class="ap-stats" aria-label="At a glance">
-  <ul class="ap-shell">
+  <div class="ap-shell">
+  <ul>
     <li class="reveal"><b data-to="2">2</b><span>taps from any app</span></li>
     <li class="reveal"><b data-to="0">0</b><span>accounts, sign-ins or passwords</span></li>
     <li class="reveal"><b data-to="23.6" data-suffix=" MB">23.6 MB</b><span>download size</span></li>
     <li class="reveal"><b data-to="36" data-suffix="s">36s</b><span>to see it all work</span></li>
   </ul>
+  </div>
 </section>
 
 <!-- ============================ demo ============================ -->
@@ -488,9 +503,30 @@
 
 </main>
 
-<footer class="site">
+<footer class="ap-footer">
   <div class="ap-shell">
-    <p>&copy; 2026 Nivaro Studios &middot; <a href="/#apps">All apps</a></p>
+    <a class="ap-footer-mark" href="/">
+      <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="footerMark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2f5bd7"/><stop offset="1" stop-color="#7b3fe4"/>
+        </linearGradient></defs>
+        <rect width="100" height="100" rx="24" fill="url(#footerMark)"/>
+        <path d="M30 72V28h9l22 29V28h9v44h-9L39 43v29z" fill="white"/>
+      </svg>
+      Nivaro Studios
+    </a>
+
+    <p class="ap-footer-line">Small Android apps that each do one thing properly.
+       Built, shipped and answered by one person.</p>
+
+    <nav class="ap-footer-nav" aria-label="Footer">
+      <a href="/#apps">All apps</a>
+      <a href="../support.html">Support</a>
+      <a href="../privacy/blinksave.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+
+    <p class="ap-footer-legal">&copy; 2026 Nivaro Studios</p>
   </div>
 </footer>
 
