@@ -28,9 +28,34 @@ const walk = (dir) => {
 };
 walk('');
 
+/*
+ * Every class a page uses must have a rule somewhere in the stylesheet.
+ *
+ * This exists because renaming `.hero` to `.ap-hero` with a regex also
+ * renamed `.hero-grid` in the stylesheet — `-` is a word boundary — while
+ * the markup kept `hero-grid`. The hero quietly stopped being a two-column
+ * grid and stacked instead. Nothing failed; it just looked like a decision.
+ *
+ * Classes added at runtime by JavaScript have no counterpart in the markup,
+ * so they are listed here rather than inferred.
+ */
+const STYLESHEET = readFileSync(join(ROOT, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const STYLED = new Set([...STYLESHEET.matchAll(/\.([a-zA-Z][\w-]*)/g)].map((m) => m[1]));
+const RUNTIME_CLASSES = new Set(['js', 'in', 'playing', 'stuck',
+                                 'd0', 'd1', 'd2', 'd3', 'd4', 'd5']);
+
 for (const page of pages) {
   const html = readFileSync(join(ROOT, page), 'utf8');
   const body = html.slice(html.indexOf('<body'));
+
+  /*
+   * Tag-shaped checks run against the source with comments stripped. A
+   * comment explaining why a page needs `media-src` for its `<video>` is not
+   * a `<video>`, and the first version of these checks failed the one page
+   * that documented itself properly.
+   */
+  const src = html.replace(/<!--[\s\S]*?-->/g, '');
+  const bodySrc = src.slice(src.indexOf('<body'));
 
   /*
    * Markup fragments loose in the document. An orphaned tag is one that
@@ -58,8 +83,8 @@ for (const page of pages) {
   }
 
   // The CSP is strict, so these are silently blocked rather than loudly broken.
-  if (/\sstyle="/.test(body)) fail.push(`${page}: inline style attribute — blocked by the CSP`);
-  if (/\.style\.[a-zA-Z]+\s*=/.test(body)) fail.push(`${page}: JS writes el.style — blocked by the CSP`);
+  if (/\sstyle="/.test(bodySrc)) fail.push(`${page}: inline style attribute — blocked by the CSP`);
+  if (/\.style\.[a-zA-Z]+\s*=/.test(bodySrc)) fail.push(`${page}: JS writes el.style — blocked by the CSP`);
 
   // frame-ancestors cannot be delivered by a meta element.
   if (/Content-Security-Policy[^>]*frame-ancestors/.test(html)) {
@@ -97,8 +122,83 @@ for (const page of pages) {
   }
 
   // Links that open a new tab need noopener, or the opened page can rewrite this one.
-  for (const m of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
+  for (const m of src.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
     if (!m[0].includes('noopener')) fail.push(`${page}: target="_blank" without rel="noopener"`);
+  }
+
+  const csp = (html.match(/Content-Security-Policy[^>]*content="([^"]+)"/) || [])[1] || '';
+
+  /*
+   * A page that carries a <video> needs media-src. Without it the element is
+   * caught by default-src and the video simply never plays — Chrome reports
+   * it as a CSP violation, but only in the console, and the poster frame
+   * still renders, so the page looks fine to anyone not pressing play.
+   */
+  if (/<video\b/.test(src) && !/media-src/.test(csp)) {
+    fail.push(`${page}: has a <video> but no media-src in its CSP — it will be blocked`);
+  }
+
+  // Same shape of silent failure for an external script.
+  if (/<script\b[^>]*\bsrc=/.test(src) && !/script-src/.test(csp)) {
+    fail.push(`${page}: loads a script but has no script-src in its CSP`);
+  }
+
+  /*
+   * Video is the heaviest thing the site serves. preload="none" is what keeps
+   * it from being fetched by everyone who scrolls past, so it is a rule here
+   * rather than a preference.
+   */
+  for (const m of src.matchAll(/<video\b[^>]*>/g)) {
+    if (!/preload="none"/.test(m[0])) fail.push(`${page}: <video> without preload="none"`);
+  }
+
+  /*
+   * Every image needs alt (screen readers) plus width and height (so the
+   * space is reserved and the page does not jump as each one arrives).
+   */
+  for (const m of src.matchAll(/<img\b[^>]*>/g)) {
+    const tag = m[0];
+    const src = (tag.match(/src="([^"]+)"/) || [])[1] || '(no src)';
+    if (!/\balt=/.test(tag))    fail.push(`${page}: <img> without alt — ${src}`);
+    if (!/\bwidth=/.test(tag) || !/\bheight=/.test(tag)) {
+      fail.push(`${page}: <img> without width/height — ${src}`);
+    }
+  }
+
+  /*
+   * Every local reference has to resolve to a file that is actually here.
+   * A mistyped `../img/...` is invisible in review and ships as a broken
+   * image; a mistyped stylesheet ships as an unstyled page.
+   */
+  // A page may also carry its own <style> block; thank-you.html does.
+  const ownCss = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+  const styledHere = new Set([...ownCss.matchAll(/\.([a-zA-Z][\w-]*)/g)].map((m) => m[1]));
+
+  for (const m of src.matchAll(/\sclass="([^"]*)"/g)) {
+    for (const cls of m[1].split(/\s+/).filter(Boolean)) {
+      if (!STYLED.has(cls) && !styledHere.has(cls) && !RUNTIME_CLASSES.has(cls)) {
+        fail.push(`${page}: class="${cls}" has no rule in any stylesheet`);
+      }
+    }
+  }
+
+  const dir = page.includes('/') ? page.slice(0, page.lastIndexOf('/')) : '';
+  const refs = [
+    ...src.matchAll(/<(?:img|script|video|source)\b[^>]*\bsrc="([^"]+)"/g),
+    ...src.matchAll(/<link\b[^>]*\bhref="([^"]+)"/g),
+    ...src.matchAll(/<video\b[^>]*\bposter="([^"]+)"/g),
+    ...src.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g),
+  ];
+  for (const [, ref] of refs) {
+    if (/^(https?:|mailto:|tel:|data:|#)/.test(ref)) continue;
+    const [path] = ref.split('#');
+    if (!path) continue;
+    // Root-relative resolves from the site root; otherwise from this page.
+    let target = path.startsWith('/') ? path.slice(1) : join(dir, path);
+    if (target === '' || target.endsWith('/')) target += 'index.html';
+    if (!existsSync(join(ROOT, target))) {
+      fail.push(`${page}: reference does not resolve — ${ref}`);
+    }
   }
 }
 

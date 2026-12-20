@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "images": "node scripts/make-brand-images.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "shots": "node scripts/make-app-shots.mjs"
   }
 }
