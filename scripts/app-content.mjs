@@ -53,7 +53,7 @@ export const APPS = [
     title: 'Singapore MRT map, routes and station exits, offline',
     description:
       'An offline map of all 184 MRT and LRT stations with journey planning, ' +
-      'distance fares and 179 station exits. No account, no signal needed.',
+      'distance fares and 588 station exits. No account, no signal needed.',
     h1: [['184', 'stations.'], ['No', 'signal', 'needed.']],
     lede:
       'The entire rail network is built into the app. Routes, fares and station exits ' +
@@ -68,7 +68,7 @@ export const APPS = [
       { to: '184', label: 'stations across MRT and LRT' },
       { to: '13', label: 'lines, both LRT loops included' },
       { to: '30', label: 'interchanges, each one named' },
-      { to: '179', label: 'station exits, so you leave by the right one' },
+      { to: '588', label: 'station exits, mapped across 179 stations' },
     ],
     features: [
       {
@@ -93,7 +93,7 @@ export const APPS = [
       },
       {
         shot: 'stations', kicker: 'Arriving',
-        h2: '179 exits, because the wrong one costs you ten minutes',
+        h2: '588 exits, because the wrong one costs you ten minutes',
         body: [
           'In Singapore the exit you pick is the difference between arriving at the mall ' +
           'and arriving across a six-lane road. Every station lists its exits alongside the ' +
