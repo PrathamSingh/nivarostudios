@@ -59,8 +59,20 @@
     var suffix = el.dataset.suffix || '';
     var decimals = (el.dataset.to.split('.')[1] || '').length;
 
+    /*
+     * Grouped, so 1555 reads as "1,555". The static text in the markup is
+     * already written that way, and the animation has to land on exactly the
+     * same string or the number visibly changes shape as it stops.
+     */
+    var fmt = function (n) {
+      return n.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+    };
+
     if (reduced || to === 0) {
-      el.textContent = to.toFixed(decimals) + suffix;
+      el.textContent = fmt(to) + suffix;
       return;
     }
 
@@ -71,7 +83,7 @@
       var p = Math.min((now - start) / DURATION, 1);
       /* ease-out cubic: fast first, settles rather than stopping dead */
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (to * eased).toFixed(decimals) + suffix;
+      el.textContent = fmt(Number((to * eased).toFixed(decimals))) + suffix;
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);

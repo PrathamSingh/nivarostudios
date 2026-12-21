@@ -1,0 +1,73 @@
+{
+  "blinksave": {
+    "ratio": "1080 / 2400",
+    "shots": {
+      "today": "today.jpg",
+      "save": "save.jpg",
+      "search": "search.jpg",
+      "week": "week.jpg",
+      "clearout": "clearout.jpg",
+      "privacy": "privacy.jpg"
+    }
+  },
+  "sg-metro": {
+    "ratio": "1080 / 2400",
+    "shots": {
+      "home": "home.jpg",
+      "map": "map.jpg",
+      "fares": "fares.jpg",
+      "stations": "stations.jpg",
+      "interchanges": "interchanges.jpg",
+      "journey": "journey.jpg"
+    }
+  },
+  "nyc-subway": {
+    "ratio": "1080 / 2400",
+    "shots": {
+      "home": "home.jpg",
+      "map": "map.jpg",
+      "stations": "stations.jpg",
+      "service": "service.jpg",
+      "journey": "journey.jpg"
+    }
+  },
+  "dubai-metro": {
+    "ratio": "1080 / 2400",
+    "shots": {
+      "home": "home.jpg",
+      "map": "map.jpg",
+      "stations": "stations.jpg",
+      "times": "times.jpg",
+      "journey": "journey.jpg",
+      "arabic": "arabic.jpg"
+    }
+  },
+  "metro-maps": {
+    "ratio": "1080 / 2400",
+    "shots": {
+      "home": "home.jpg",
+      "cities": "cities.jpg",
+      "map": "map.jpg",
+      "stations": "stations.jpg",
+      "interchanges": "interchanges.jpg",
+      "journey": "journey.jpg"
+    }
+  },
+  "snaptext-ai": {
+    "ratio": "1080 / 1920",
+    "shots": {
+      "extract": "extract.jpg",
+      "detail": "detail.jpg",
+      "audio": "audio.jpg",
+      "history": "history.jpg"
+    }
+  },
+  "universe-alerts": {
+    "ratio": "412 / 915",
+    "shots": {
+      "alerts": "alerts.jpg",
+      "create": "create.jpg",
+      "settings": "settings.jpg"
+    }
+  }
+}

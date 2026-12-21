@@ -1526,6 +1526,18 @@ html.js .reveal.in {
 
 :root { --ap-shell: 1180px; }
 
+/*
+ * One class per capture size actually in use. These are set by
+ * scripts/build-app-pages.mjs from the manifest `npm run shots` writes, so
+ * the frame can never disagree with the images it holds. A page with no
+ * class here falls back to 9:20, which is what most of the captures are.
+ *
+ * Classes rather than an inline style: the app pages' CSP has no
+ * 'unsafe-inline', so a style attribute would be dropped silently.
+ */
+.app-page.shots-1080x1920 { --shot-ratio: 1080 / 1920; }
+.app-page.shots-412x915 { --shot-ratio: 412 / 915; }
+
 .app-page {
   --gap: clamp(28px, 5vw, 72px);
 
@@ -1663,6 +1675,18 @@ html.js .reveal.in {
 
 @media (max-width: 860px) {
   .app-page .ap-hero-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Not released yet. Deliberately not the green used for a live app. */
+.app-page .ap-eyebrow.soon {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.app-page .ap-eyebrow.soon .ap-dot {
+  background: var(--muted);
+  animation: none;
 }
 
 .app-page .ap-eyebrow {
@@ -1811,8 +1835,16 @@ html.js .app-page .ap-eyebrow .ap-dot { animation: apPulse 2.4s ease-in-out infi
   background: #15151a;
   box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
   overflow: hidden;
-  /* The image is 9:20; reserving the ratio stops the page jumping on load. */
-  aspect-ratio: 1080 / 2400;
+  /*
+   * The ratio comes from the page, not from here. Not every app was captured
+   * on the same device: SnapText's screenshots are 1080x1920 and Universe
+   * Alerts' are 412x915. A frame hard-coded to 9:20 would have cropped a
+   * fifth off the top and bottom of SnapText's screens with no error — the
+   * page would just have looked slightly wrong.
+   *
+   * Reserving the ratio also stops the page jumping as the images load.
+   */
+  aspect-ratio: var(--shot-ratio, 1080 / 2400);
 }
 
 .app-page .phone img {

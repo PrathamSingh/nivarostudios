@@ -208,10 +208,34 @@ for (const f of ['sitemap.xml', 'robots.txt', 'manifest.json', 'og-image.png',
 }
 JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
 
+/*
+ * Both directions. The first version only checked that every sitemap entry
+ * resolved to a file, which says nothing about a new page that was never
+ * added — and six of them were not. A page missing from the sitemap is
+ * invisible work: it ships, and then quietly never gets crawled.
+ */
 // Every sitemap URL must point at a file that exists.
 for (const m of readFileSync(join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const rel = m[1].replace('https://nivarostudios.com/', '') || 'index.html';
   if (!existsSync(join(ROOT, rel))) fail.push(`sitemap lists a missing page: ${rel}`);
+}
+
+// ...and every page must appear in the sitemap. Pages deliberately kept out
+// of search go in this list, with the reason.
+const NOINDEX = new Set([
+  '404.html',      // error page; Google must never serve it as a result
+  'thank-you.html' // reached only after a donation, useless as a landing page
+]);
+const sitemapUrls = new Set(
+  [...readFileSync(join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((m) => m[1].replace('https://nivarostudios.com/', '').replace(/^$/, 'index.html'))
+);
+for (const page of pages) {
+  const rel = page.replace(/\/index\.html$/, '/');
+  if (NOINDEX.has(page)) continue;
+  if (!sitemapUrls.has(page) && !sitemapUrls.has(rel)) {
+    fail.push(`${page}: not listed in sitemap.xml`);
+  }
 }
 
 console.log(`checked ${pages.length} pages`);
