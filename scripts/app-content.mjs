@@ -527,7 +527,7 @@ export const APPS = [
     name: 'SnapText AI',
     short: 'SnapText AI',
     tint: 'tint-snaptext',
-    title: 'SnapText AI — pull every word out of a video',
+    title: 'Pull every word out of a video',
     description:
       'Transcribe what is said in a video and read every caption on screen, as clean ' +
       'copyable text. No account, and your history stays on your phone.',
@@ -634,7 +634,7 @@ export const APPS = [
     name: 'Universe Alerts',
     short: 'Universe Alerts',
     tint: 'tint-universe',
-    title: 'Universe Alerts — daily alerts and notification rules',
+    title: 'Daily alerts and notification rules',
     description:
       'Daily alerts for reminders, weather, crypto and currency, plus notification rules ' +
       'that ring a real alarm for the messages that matter.',

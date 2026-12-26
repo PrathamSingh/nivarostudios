@@ -1538,8 +1538,79 @@ html.js .reveal.in {
 .app-page.shots-1080x1920 { --shot-ratio: 1080 / 1920; }
 .app-page.shots-412x915 { --shot-ratio: 412 / 915; }
 
+/*
+ * Screen colours, one class per app.
+ *
+ * The phone frame reserves a status strip above the capture, and paints it in
+ * that app's own top-edge colour so the join is invisible. The values are the
+ * median of the top six pixel rows of every capture the app ships, and they
+ * agree across all of an app's screens — SnapText's header is a horizontal
+ * gradient, so its strip is one too, sampled at both edges.
+ *
+ * These are NOT verified automatically — nothing re-samples the images, so a
+ * re-shoot that changes an app's background will leave a visible seam at the
+ * join until the value below is updated by hand. Re-derive with:
+ *
+ *   python3 - <<'EOF'
+ *   from PIL import Image; import statistics, sys
+ *   im = Image.open(sys.argv[1] if len(sys.argv)>1 else 'img/<app>/<shot>.jpg').convert('RGB')
+ *   w = im.size[0]
+ *   band = lambda a,b: tuple(statistics.median(im.getpixel((x,y))[i]
+ *                      for x in range(a,b) for y in range(6)) for i in range(3))
+ *   print('left ', '#%02x%02x%02x' % band(2,12))
+ *   print('right', '#%02x%02x%02x' % band(w-12,w-2))
+ *   EOF
+ *
+ * Equal left and right means a flat colour; different means a gradient.
+ *
+ * --screen-fg is the clock and indicators. It defaults to near-black and is
+ * only overridden where the strip is dark.
+ *
+ * Classes rather than an inline style: the app pages' CSP has no
+ * 'unsafe-inline', so a style attribute would be dropped silently.
+ */
+.app-page.screen-dubai-metro     { --screen-bg: #f6f7f9; }
+.app-page.screen-metro-maps      { --screen-bg: #f5f6fa; }
+.app-page.screen-nyc-subway      { --screen-bg: #f6f7f9; }
+.app-page.screen-sg-metro        { --screen-bg: #f6f7f9; }
+.app-page.screen-universe-alerts { --screen-bg: #f9fafc; }
+
+/* SnapText's header is a gradient, and dark enough to need a light clock. */
+.app-page.screen-snaptext-ai {
+  --screen-bg: linear-gradient(90deg, #7d3aec, #9e30df);
+  --screen-fg: #fff;
+}
+
+/*
+ * BlinkSave is the exception: its captures already carry the phone's own
+ * status bar — 7:41 with the signal and battery — so it gets neither a
+ * synthetic one nor a reserved strip, and --status-h collapses to zero.
+ *
+ * The Dynamic Island then lands in the empty middle of the captured bar,
+ * which is where it sits on the real device: measured on today.jpg, the
+ * captured icons end at 7.4% of the image width and the first centre content
+ * begins at 17.1%, while the island spans 2.5% to 10.9%. Nothing is covered.
+ *
+ * --screen-bg is still set: it is the glass behind the capture while the
+ * image is still loading.
+ */
+.app-page.screen-blinksave {
+  --screen-bg: #f6f7f2;
+  --status-h: 0px;
+}
+
 .app-page {
   --gap: clamp(28px, 5vw, 72px);
+
+  /*
+   * The phone's screen width, and the status strip above the capture. Every
+   * other dimension of the frame is a fraction of --phone-w, so the device
+   * keeps its proportions as it shrinks. 13.4% is the Pro Max's 59pt status
+   * bar over its 440pt screen width.
+   */
+  --phone-w: min(350px, 76vw);
+  --status-h: calc(var(--phone-w) * 0.134);
+  --screen-fg: #0b0b12;
 
   /*
    * The reveal animations start elements 26px to the left or right of where
@@ -1803,8 +1874,15 @@ html.js .app-page .ap-eyebrow .ap-dot { animation: apPulse 2.4s ease-in-out infi
   outline-offset: 3px;
 }
 
-/* --- phone frame --- */
+/* --- phone frame: iPhone Pro Max proportions --- */
 
+/*
+ * Every length below is a fraction of --phone-w, so the frame keeps a real
+ * handset's proportions at any width instead of going cartoonish on a narrow
+ * screen. The fractions are the Pro Max's own, in logical points over its
+ * 440pt screen width: 54pt corner, 126x37pt Dynamic Island 11pt down, 59pt
+ * status bar.
+ */
 .app-page .phone {
   position: relative;
   /*
@@ -1815,24 +1893,34 @@ html.js .app-page .ap-eyebrow .ap-dot { animation: apPulse 2.4s ease-in-out infi
    * every screenshot.
    */
   box-sizing: content-box;
-  width: min(350px, 76vw);
+  width: var(--phone-w);
   margin-inline: auto;
   /*
-   * Thicker on the left and right than top and bottom. A real handset has a
-   * metal band down each side, and with equal 9px borders the whole device
-   * came out narrower than any phone actually is.
-   *
-   * 12px, not the 17px it was. The body stays 374px wide — the size that
-   * looked right — but the black takes less of it and the screen takes
-   * more, which is the proportion a current handset actually has. A real
-   * phone's side bezel is a little over a millimetre; at this scale that
-   * is about 6px, so 12px is still generous rather than thin.
+   * Uniform on all four sides, which is what a Pro Max actually has. The
+   * frame used to carry 10px top and bottom against 12px left and right;
+   * that asymmetry is a mid-range handset's, and at this scale 2.2% of the
+   * screen width is the ~1.2mm band the real one has.
    */
-  border: 10px solid #15151a;
-  border-left-width: 12px;
-  border-right-width: 12px;
-  border-radius: 44px;
-  background: #15151a;
+  border: calc(var(--phone-w) * 0.022) solid #0d0d12;
+  border-radius: calc(var(--phone-w) * 0.153);
+  /*
+   * The glass is painted in the app's own top-edge colour, because of the
+   * padding below.
+   */
+  background: var(--screen-bg, #f6f7f9);
+  /*
+   * The status strip, and the reason this file changed. The captures carry
+   * no status bar of their own — the app's first line of text sits on pixel
+   * row 0 — so the Dynamic Island was being drawn straight across it, and
+   * "Singapore MRT" rendered as "Singapore" followed by a black pill. The
+   * padding reserves the strip; the island and the clock sit inside it; the
+   * capture starts underneath it and nothing is covered.
+   *
+   * It is padding rather than a flex row because aspect-ratio applies to the
+   * content box here, so the capture keeps its exact ratio and the strip is
+   * added above it rather than stolen from it.
+   */
+  padding-top: var(--status-h);
   box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
   overflow: hidden;
   /*
@@ -1852,21 +1940,62 @@ html.js .app-page .ap-eyebrow .ap-dot { animation: apPulse 2.4s ease-in-out infi
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 33px;
+  /* The parent clips the rounded corners; a radius here would double-round. */
+  border-radius: 0;
 }
 
-/* The notch. Purely decorative, so it is not in the document. */
+/*
+ * The status bar. Decorative, so it is hidden from assistive tech — a screen
+ * reader announcing "9:41" in the middle of a feature list helps nobody.
+ */
+.app-page .phone-status {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--status-h);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--phone-w) * 0.018) calc(var(--phone-w) * 0.072) 0;
+  color: var(--screen-fg, #0b0b12);
+  font-size: calc(var(--phone-w) * 0.043);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+/*
+ * Signal, wi-fi and battery as one mask, so the group takes its colour from
+ * --screen-fg and stays legible on SnapText's purple as well as on the light
+ * screens the other six use.
+ */
+.app-page .phone-ind {
+  width: calc(var(--phone-w) * 0.196);
+  height: calc(var(--phone-w) * 0.035);
+  background: currentColor;
+  --ind: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 12'%3E%3Cg fill='white'%3E%3Crect y='7' width='3' height='4' rx='1'/%3E%3Crect x='4.3' y='5' width='3' height='6' rx='1'/%3E%3Crect x='8.6' y='3' width='3' height='8' rx='1'/%3E%3Crect x='12.9' y='1' width='3' height='10' rx='1'/%3E%3Cpath d='M28 11.3 21.6 4.3a9 9 0 0 1 12.8 0z'/%3E%3Crect x='48' y='3' width='11.5' height='6' rx='1.6'/%3E%3Crect x='65.4' y='4.6' width='1.6' height='2.8' rx='.8'/%3E%3C/g%3E%3Crect x='46.5' y='1.5' width='17.5' height='9' rx='2.8' fill='none' stroke='white' stroke-width='1.1'/%3E%3C/svg%3E");
+  -webkit-mask: var(--ind) center / contain no-repeat;
+  mask: var(--ind) center / contain no-repeat;
+}
+
+/*
+ * The Dynamic Island, with the lens offset inside it the way the real one
+ * sits. Purely decorative, so it is not in the document.
+ */
 .app-page .phone::after {
   content: "";
   position: absolute;
-  top: 9px;
+  top: calc(var(--phone-w) * 0.025);
   left: 50%;
-  width: 78px;
-  height: 20px;
+  width: calc(var(--phone-w) * 0.286);
+  height: calc(var(--phone-w) * 0.084);
   transform: translateX(-50%);
   border-radius: 999px;
-  background: #15151a;
-  z-index: 2;
+  background: #000;
+  background-image: radial-gradient(circle at calc(100% - 11%) 50%,
+                    #262a3d 0 12%, rgba(0, 0, 0, 0) 13%);
+  z-index: 3;
 }
 
 .app-page .phone-wrap { position: relative; }

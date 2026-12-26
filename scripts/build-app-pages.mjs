@@ -67,6 +67,20 @@ const pills = (list) =>
 
 const svg = (key) => icon(key);
 
+/*
+ * The phone's status bar. The captures have none of their own — the app's
+ * first line of text sits on pixel row 0 — so without this strip the Dynamic
+ * Island is drawn across it and the first word of every screen is lost.
+ *
+ * aria-hidden because it is set dressing: a screen reader reading "9:41" out
+ * between two feature descriptions is noise. The colours come from the page's
+ * screen-<slug> class in style.css.
+ */
+const STATUS_BAR =
+  '<span class="phone-status" aria-hidden="true">'
+  + '<span>9:41</span><span class="phone-ind"></span>'
+  + '</span>';
+
 /**
  * A screenshot inside a phone frame.
  * `eager` is the hero shot: it is the page's largest contentful paint, so it
@@ -82,6 +96,7 @@ function phone(app, shotKey, alt, eager = false) {
     ? 'fetchpriority="high"'
     : 'loading="lazy" decoding="async"';
   return `<div class="phone">
+        ${STATUS_BAR}
         <img src="../img/${app.slug}/${file}" width="${w}" height="${h}" ${loading}
              alt="${esc(alt)}">
       </div>`;
@@ -269,7 +284,7 @@ ${ld.map((o) => `<script type="application/ld+json">\n${JSON.stringify(o, null, 
   </div>
 </header>
 
-<main class="app-page${ratioClass(entry.ratio)}">
+<main class="app-page${ratioClass(entry.ratio)} screen-${app.slug}">
 
   <section class="ap-hero">
     <nav class="crumb" aria-label="Breadcrumb">
