@@ -24,6 +24,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { APPS, icon } from './app-content.mjs';
+import { footer } from './chrome.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const SITE = 'https://nivarostudios.com';
@@ -409,28 +410,9 @@ ${app.spec.map(([k, label]) => `          <li>${svg(k)} ${txt(label)}</li>`).joi
 
 </main>
 
-<footer class="ap-footer">
-  <div class="ap-shell">
-    <a class="ap-footer-mark" href="/">
-      <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
-        <defs><linearGradient id="footerMark" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#2f5bd7"/><stop offset="1" stop-color="#7b3fe4"/>
-        </linearGradient></defs>
-        <rect width="100" height="100" rx="24" fill="url(#footerMark)"/>
-        <path d="M30 72V28h9l22 29V28h9v44h-9L39 43v29z" fill="white"/>
-      </svg>
-      Nivaro Studios
-    </a>
-    <p class="ap-footer-line">Small Android apps that each do one thing properly.
-       Built, shipped and answered by one person.</p>
-    <nav class="ap-footer-nav" aria-label="Footer">
-      <a href="/#apps">All apps</a><a href="../support.html">Support</a>
-      <a href="${privacy}">Privacy</a><a href="../terms.html">Terms</a>
-    </nav>
-    <p class="ap-footer-legal">&copy; 2026 Nivaro Studios</p>
-  </div>
-</footer>
+${footer(`apps/${app.slug}.html`)}
 
+<script src="../js/site.js" defer></script>
 <script src="../js/app-page.js" defer></script>
 </body>
 </html>

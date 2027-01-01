@@ -7,21 +7,14 @@
 <meta name="description" content="Nivaro Studios builds small, focused Android apps that work offline, need no account, and keep your data on your phone.">
 <meta name="theme-color" content="#2f5bd7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="style.css">
-<script>
-  /* Set before first paint so a dark-mode visitor never sees a white flash. */
-  document.documentElement.classList.add('js');
-  try {
-    var saved = localStorage.getItem('nivaro-theme');
-    if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
-  } catch (e) { /* private mode: fall back to the OS preference */ }
-</script>
+<script src="js/theme.js"></script>
 
 <link rel="canonical" href="https://nivarostudios.com/">
 <meta property="og:type" content="website">
@@ -51,6 +44,26 @@
     "@type": "PostalAddress",
     "addressLocality": "Delhi",
     "addressCountry": "IN"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "BlinkSave",
+  "url": "https://nivarostudios.com/apps/blinksave.html",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.nivarostudios.blinksave",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Android",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Nivaro Studios"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
 }
 </script>
@@ -217,6 +230,7 @@
     <nav>
       <a class="navlink" href="#apps">Apps</a>
       <a class="navlink" href="#how" data-optional>How we build</a>
+      <a class="navlink" href="guides/" data-optional>Guides</a>
       <a class="navlink" href="#contact" data-narrow-hide>Contact</a>
       <a class="coffee" href="support.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -240,21 +254,22 @@
   </div>
 </header>
 
-<main>
+<main class="home">
 
   <section class="hero">
     <div class="aurora" aria-hidden="true">
       <span class="a1"></span><span class="a2"></span><span class="a3"></span>
     </div>
-    <div class="shell">
-      <p class="eyebrow"><span class="dot"></span> Twelve apps built · One live on Google Play · Delhi, India</p>
-      <h1>We make apps that <em class="grad">do one thing well</em>.</h1>
-      <p class="lede">
+    <div class="shell home-hero">
+      <div class="hero-copy">
+      <p class="eyebrow reveal-l"><span class="dot"></span> Twelve apps built · One live on Google Play · Delhi, India</p>
+      <h1 class="reveal-l">We make apps that <em class="grad">do one thing well</em>.</h1>
+      <p class="lede reveal-l">
         Every app starts from the same idea: it should be useful the moment you open it,
         it should work without an account, and whatever you put into it should stay on
         your phone. No sign-ups, no profiles, no selling your data to anyone.
       </p>
-      <div class="hero-actions">
+      <div class="hero-actions reveal-l">
         <a class="btn btn-primary" href="#apps">
           See the apps
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -265,48 +280,59 @@
         </a>
         <a class="btn" href="mailto:support@nivarostudios.com">Get in touch</a>
       </div>
+      </div>
+
+      <!-- The one app people can install today. Hidden on narrow screens, where
+           `loading="lazy"` means the pictures are never downloaded either. -->
+      <div class="hero-art reveal-r">
+        <div class="device device-back"><img src="img/blinksave/search.jpg" width="630" height="1400" loading="lazy" decoding="async"
+             alt="BlinkSave finding a saved screenshot by the words inside it"></div>
+        <div class="device device-front"><img src="img/blinksave/today.jpg" width="720" height="1600" loading="lazy" decoding="async"
+             alt="BlinkSave home screen: 16 things saved, 3 due back today"></div>
+      </div>
     </div>
   </section>
 
   <section class="shell">
-    <div class="stats reveal">
-      <div class="stat"><b>12</b><span>apps built</span></div>
-      <div class="stat"><b>11</b><span>with no ads or trackers</span></div>
-      <div class="stat"><b>4</b><span>languages supported</span></div>
-      <div class="stat"><b>0</b><span>accounts required</span></div>
+    <div class="stats">
+      <div class="stat reveal-l"><b data-to="12">12</b><span>apps built</span></div>
+      <div class="stat reveal-l"><b data-to="7">7</b><span>with no ads at all</span></div>
+      <div class="stat reveal-r"><b data-to="4">4</b><span>languages supported</span></div>
+      <div class="stat reveal-r"><b>0</b><span>accounts required</span></div>
     </div>
   </section>
 
   <section class="section shell" id="why">
-    <div class="section-head reveal">
+    <div class="section-head reveal-l">
       <p class="kicker">Why these exist</p>
       <h2>Most small apps are built to extract something from you.</h2>
       <p>Not all of them, and not on purpose. But the business model usually ends up here.</p>
     </div>
     <div class="probs">
-      <div class="prob reveal">
+      <div class="prob tone-1 reveal-l">
         <h3>An account you did not need</h3>
         <p>A countdown app does not require a server to count days. The sign-up exists so
            somebody owns a list of email addresses &mdash; and so your data can be held
            somewhere you cannot reach it.</p>
       </div>
-      <div class="prob reveal">
+      <div class="prob tone-2 reveal">
         <h3>A subscription for a one-off job</h3>
         <p>The single loudest complaint across the apps we looked at before building ours
            was being charged every week for something used twice. Ours are bought once, or
            not at all.</p>
       </div>
-      <div class="prob reveal">
+      <div class="prob tone-3 reveal-r">
         <h3>Analytics you were never told about</h3>
         <p>An SDK added in ten seconds quietly reports what you tap, where you are and what
-           device you own. Every app here ships with none, and every privacy policy on this
-           site says so in plain words.</p>
+           device you own. No app here has an analytics SDK. The ones that show ads say so, and
+           their privacy policies list what the ad network receives.</p>
       </div>
     </div>
   </section>
 
-  <section class="section shell" id="apps">
-    <div class="section-head reveal">
+  <section class="section band" id="apps">
+  <div class="shell">
+    <div class="section-head reveal-l">
       <p class="kicker">Our apps</p>
       <h2>Twelve apps. One idea behind all of them.</h2>
       <p>Each one solves a single problem properly rather than twelve problems badly.
@@ -494,17 +520,18 @@
       </article>
 
     </div>
+  </div>
   </section>
 
   <section class="section shell" id="how">
-    <div class="section-head reveal">
+    <div class="section-head reveal-l">
       <p class="kicker">How we build</p>
       <h2>Three rules we do not bend.</h2>
       <p>They decide what goes into an app, and more often what stays out of it.</p>
     </div>
 
     <div class="principles">
-      <div class="principle reveal">
+      <div class="principle tone-1 reveal-l">
         <div class="pico">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 2 4 6v6c0 5 3.4 8.9 8 10 4.6-1.1 8-5 8-10V6Z"/><path d="m9 12 2 2 4-4"/>
@@ -515,7 +542,7 @@
            We have no server holding it and no copy to hand over.</p>
       </div>
 
-      <div class="principle reveal">
+      <div class="principle tone-2 reveal">
         <div class="pico">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18.4 5.6a9 9 0 1 1-12.8 0"/><path d="M12 2v9"/>
@@ -526,7 +553,7 @@
            and the rest of the app carries on without it.</p>
       </div>
 
-      <div class="principle reveal">
+      <div class="principle tone-3 reveal-r">
         <div class="pico">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.9 2.9M16.2 16.2l2.9 2.9M4.9 19.1l2.9-2.9M16.2 7.8l2.9-2.9"/>
@@ -540,35 +567,33 @@
   </section>
 
   <section class="section shell" id="trust">
-    <div class="section-head reveal">
+    <div class="section-head reveal-l">
       <p class="kicker">Checkable, not claimed</p>
       <h2>Anyone can verify this.</h2>
       <p>We are a one-person studio, so there is no enterprise certification to show you.
          What there is instead: facts you can confirm yourself, from the outside.</p>
     </div>
     <div class="checks">
-      <div class="check reveal">
-        <b>No analytics or ad SDKs</b>
-        <p>Unpack any APK and look at the dependency list. Google Play's own Data Safety
-           entry for each app has to match what the app does, and ours says no data
-           collected. <strong>BlinkSave is the one exception</strong>: it shows a single
-           AdMob banner so it can stay free, and its Data Safety entry declares what
-           AdMob receives &mdash; an advertising ID, app activity, diagnostics and an
-           approximate location estimated from your IP address. Every other app here
-           ships with no ad or analytics SDK at all.</p>
+      <div class="check reveal-l">
+        <b>No analytics, and ads declared</b>
+        <p>Unpack any APK and look at the dependency list: none carries an analytics SDK,
+           and seven of the twelve carry no ad SDK either. The other five &mdash; BlinkSave,
+           SnapText AI, Universe Alerts, NewsPulse and ArtistLane &mdash; can show ads through
+           Google AdMob, which is how they stay free. Each one's privacy policy lists what
+           AdMob receives, and so does the Data Safety entry on Google Play.</p>
       </div>
-      <div class="check reveal">
+      <div class="check reveal-r">
         <b>Permissions near zero</b>
         <p>Android shows every permission an app requests before you install it. Most of
            ours ask for none at all; the rest ask for one and explain why.</p>
       </div>
-      <div class="check reveal">
+      <div class="check reveal-l">
         <b>Content you can trace</b>
         <p>Where an app reproduces official material &mdash; transit timetables, civics
            questions &mdash; the source and its licence are named, and anything we could
            not licence was left out rather than copied.</p>
       </div>
-      <div class="check reveal">
+      <div class="check reveal-r">
         <b>A real registered business</b>
         <p>Nivaro Studios is a sole proprietorship registered in Delhi under Udyam
            UDYAM-DL-02-0128447, with a working support address a person reads.</p>
@@ -594,115 +619,79 @@
 
 </main>
 
+<!-- footer:start · generated, edit scripts/chrome.mjs then `npm run chrome` -->
 <footer class="foot">
-  <div class="shell">
-    <div class="foot-grid">
-      <div>
-        <h4>Apps</h4>
+  <div class="foot-shell">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="foot-mark" href="/"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="footMark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2f5bd7"/><stop offset="1" stop-color="#7b3fe4"/>
+        </linearGradient></defs>
+        <rect width="100" height="100" rx="24" fill="url(#footMark)"/>
+        <path d="M30 72V28h9l22 29V28h9v44h-9L39 43v29z" fill="white"/>
+      </svg> Nivaro Studios</a>
+        <p>Small Android apps that each do one thing well. Built, shipped and answered by
+           one person in Delhi, India.</p>
+      </div>
+      <nav class="foot-col foot-wide" aria-label="Apps">
+        <p class="foot-title">Apps</p>
         <ul>
-          <li><a href="#snaptext-ai">SnapText AI</a></li>
-          <li><a href="#universe-alerts">Universe Alerts</a></li>
-          <li><a href="#artistlane">ArtistLane</a></li>
-          <li><a href="#newspulse">NewsPulse</a></li>
-          <li><a href="#utsav">Utsav</a></li>
+          <li><a href="#blinksave">BlinkSave</a></li>
+          <li><a href="#citizenready">CitizenReady</a></li>
+          <li><a href="#dayvault">DayVault</a></li>
+          <li><a href="#metro-maps">Metro Maps</a></li>
+          <li><a href="#dubai-metro">Dubai Metro</a></li>
           <li><a href="#sg-metro">Singapore MRT</a></li>
           <li><a href="#nyc-subway">New York Subway</a></li>
-          <li><a href="#dubai-metro">Dubai Metro</a></li>
-          <li><a href="#dayvault">DayVault</a></li>
-          <li><a href="#citizenready">CitizenReady</a></li>
-          <li><a href="#metro-maps">Metro Maps</a></li>
+          <li><a href="#snaptext-ai">SnapText AI</a></li>
+          <li><a href="#universe-alerts">Universe Alerts</a></li>
+          <li><a href="#utsav">Utsav</a></li>
+          <li><a href="#artistlane">ArtistLane</a></li>
+          <li><a href="#newspulse">NewsPulse</a></li>
         </ul>
-      </div>
-      <div>
-        <h4>Privacy policies</h4>
+      </nav>
+      <nav class="foot-col foot-wide" aria-label="Privacy policies">
+        <p class="foot-title">Privacy policies</p>
         <ul>
-          <li><a href="privacy/snaptext-ai.html">SnapText AI</a></li>
-          <li><a href="privacy/universe-alerts.html">Universe Alerts</a></li>
-          <li><a href="privacy/artistlane.html">ArtistLane</a></li>
-          <li><a href="privacy/newspulse.html">NewsPulse</a></li>
-          <li><a href="privacy/utsav.html">Utsav</a></li>
+          <li><a href="privacy/blinksave.html">BlinkSave</a></li>
+          <li><a href="privacy/citizenready.html">CitizenReady</a></li>
+          <li><a href="privacy/dayvault.html">DayVault</a></li>
+          <li><a href="privacy/metro-maps.html">Metro Maps</a></li>
+          <li><a href="privacy/dubai-metro.html">Dubai Metro</a></li>
           <li><a href="privacy/sg-metro.html">Singapore MRT</a></li>
           <li><a href="privacy/nyc-subway.html">New York Subway</a></li>
-          <li><a href="privacy/dubai-metro.html">Dubai Metro</a></li>
-          <li><a href="privacy/dayvault.html">DayVault</a></li>
-          <li><a href="privacy/citizenready.html">CitizenReady</a></li>
-          <li><a href="privacy/metro-maps.html">Metro Maps</a></li>
+          <li><a href="privacy/snaptext-ai.html">SnapText AI</a></li>
+          <li><a href="privacy/universe-alerts.html">Universe Alerts</a></li>
+          <li><a href="privacy/utsav.html">Utsav</a></li>
+          <li><a href="privacy/artistlane.html">ArtistLane</a></li>
+          <li><a href="privacy/newspulse.html">NewsPulse</a></li>
         </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="terms.html">Terms of use</a></li>
-          <li><a href="guides/">Guides</a></li>
-          <li><a href="refunds.html">Refunds &amp; cancellation</a></li>
-          <li><a href="support.html">Support my work</a></li>
-          <li><a href="mailto:support@nivarostudios.com">support@nivarostudios.com</a></li>
-          <li>Delhi, India</li>
-        </ul>
-      </div>
-    </div>
-    <div class="legal">
-      <p class="fine">
-        This site uses no cookies, no analytics and no trackers, and loads nothing from
-        anyone else's servers.
-      </p>
-      <nav class="legal-links" aria-label="Legal">
-        <a href="terms.html">Terms of use</a>
-        <a href="refunds.html">Refunds &amp; cancellation</a>
-        <a href="support.html">Support</a>
-        <a href="mailto:support@nivarostudios.com">Contact</a>
       </nav>
-      <p class="fine">
-        Copyright &copy; 2026 <strong>Nivaro Studios</strong>. All rights reserved.
-      </p>
+      <nav class="foot-col" aria-label="Studio">
+        <p class="foot-title">Studio</p>
+        <ul>
+          <li><a href="guides/">Guides</a></li>
+          <li><a href="support.html">Support my work</a></li>
+          <li><a href="mailto:support@nivarostudios.com">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="foot-note">This site uses no cookies, no analytics and no trackers, and loads
+       nothing from anyone else's servers.</p>
+    <div class="foot-bottom">
+      <p>Copyright &copy; <span data-year>2027</span> <strong>Nivaro Studios</strong>. All rights reserved.</p>
+      <nav aria-label="Legal">
+        <a href="terms.html">Terms of use</a>
+        <a href="refunds.html">Refunds</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </nav>
     </div>
   </div>
 </footer>
+<!-- footer:end -->
 
-<script>
-(function () {
-  var root = document.documentElement;
-
-  /* Theme toggle. Reads the OS preference when nothing has been chosen yet. */
-  var btn = document.getElementById('theme');
-  btn.addEventListener('click', function () {
-    var dark = root.dataset.theme
-      ? root.dataset.theme === 'dark'
-      : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var next = dark ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('nivaro-theme', next); } catch (e) { /* private mode */ }
-  });
-
-  /* Hairline under the bar only once the page has moved. */
-  var bar = document.getElementById('topbar');
-  var onScroll = function () { bar.classList.toggle('stuck', window.scrollY > 8); };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* Reveal on scroll. Anything already on screen shows immediately. */
-  var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry, i) {
-      if (!entry.isIntersecting) return;
-      var el = entry.target;
-      /*
-       * Stagger via a class, not el.style. Writing to .style is an inline
-       * style, which the page's own content security policy blocks — and it
-       * blocks it silently, so the reveal simply stopped being staggered
-       * with nothing in the console a casual look would catch.
-       */
-      el.classList.add('in', 'd' + Math.min(i, 5));
-      io.unobserve(el);
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  items.forEach(function (el) { io.observe(el); });
-})();
-</script>
+<script src="js/site.js" defer></script>
 
 </body>
 </html>

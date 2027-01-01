@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nivarostudios.com/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -66,18 +66,23 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://nivarostudios.com/disclaimer.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://nivarostudios.com/refunds.html</loc>
     <lastmod>2026-10-06</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nivarostudios.com/support.html</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nivarostudios.com/terms.html</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

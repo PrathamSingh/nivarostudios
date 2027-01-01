@@ -7,7 +7,7 @@
 <meta name="description" content="That page does not exist on nivarostudios.com. Every Nivaro Studios app and privacy policy is listed here.">
 <!-- A 404 must never be indexed, or it competes with the pages that should be. -->
 <meta name="robots" content="noindex, follow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
@@ -23,14 +23,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="/style.css">
-<script>
-  /* Set before first paint so a dark-mode visitor never sees a white flash. */
-  document.documentElement.classList.add('js');
-  try {
-    var saved = localStorage.getItem('nivaro-theme');
-    if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
-  } catch (e) { /* private mode: fall back to the OS preference */ }
-</script>
+<script src="/js/theme.js"></script>
 
 <link rel="canonical" href="https://nivarostudios.com/404.html">
 <meta property="og:type" content="website">
@@ -108,6 +101,7 @@
     </div>
 
     <ul class="nf-list">
+      <li><a href="/privacy/blinksave.html">BlinkSave</a></li>
       <li><a href="/privacy/citizenready.html">CitizenReady</a></li>
       <li><a href="/privacy/dayvault.html">DayVault</a></li>
       <li><a href="/privacy/iron-liftvault.html">Iron LiftVault</a></li>
@@ -132,53 +126,86 @@
       <li><a href="/support.html">Support &amp; contact</a></li>
       <li><a href="/terms.html">Terms of use</a></li>
       <li><a href="/refunds.html">Refunds</a></li>
+      <li><a href="/disclaimer.html">Disclaimer</a></li>
     </ul>
   </section>
 
 </main>
 
+<!-- footer:start · generated, edit scripts/chrome.mjs then `npm run chrome` -->
 <footer class="foot">
-  <div class="shell">
-    <p class="fineprint">
-      &copy; 2026 Nivaro Studios &middot; Delhi, India &middot;
-      <a href="mailto:support@nivarostudios.com">support@nivarostudios.com</a>
-    </p>
+  <div class="foot-shell">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="foot-mark" href="/"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="footMark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2f5bd7"/><stop offset="1" stop-color="#7b3fe4"/>
+        </linearGradient></defs>
+        <rect width="100" height="100" rx="24" fill="url(#footMark)"/>
+        <path d="M30 72V28h9l22 29V28h9v44h-9L39 43v29z" fill="white"/>
+      </svg> Nivaro Studios</a>
+        <p>Small Android apps that each do one thing well. Built, shipped and answered by
+           one person in Delhi, India.</p>
+      </div>
+      <nav class="foot-col foot-wide" aria-label="Apps">
+        <p class="foot-title">Apps</p>
+        <ul>
+          <li><a href="/#blinksave">BlinkSave</a></li>
+          <li><a href="/#citizenready">CitizenReady</a></li>
+          <li><a href="/#dayvault">DayVault</a></li>
+          <li><a href="/#metro-maps">Metro Maps</a></li>
+          <li><a href="/#dubai-metro">Dubai Metro</a></li>
+          <li><a href="/#sg-metro">Singapore MRT</a></li>
+          <li><a href="/#nyc-subway">New York Subway</a></li>
+          <li><a href="/#snaptext-ai">SnapText AI</a></li>
+          <li><a href="/#universe-alerts">Universe Alerts</a></li>
+          <li><a href="/#utsav">Utsav</a></li>
+          <li><a href="/#artistlane">ArtistLane</a></li>
+          <li><a href="/#newspulse">NewsPulse</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col foot-wide" aria-label="Privacy policies">
+        <p class="foot-title">Privacy policies</p>
+        <ul>
+          <li><a href="/privacy/blinksave.html">BlinkSave</a></li>
+          <li><a href="/privacy/citizenready.html">CitizenReady</a></li>
+          <li><a href="/privacy/dayvault.html">DayVault</a></li>
+          <li><a href="/privacy/metro-maps.html">Metro Maps</a></li>
+          <li><a href="/privacy/dubai-metro.html">Dubai Metro</a></li>
+          <li><a href="/privacy/sg-metro.html">Singapore MRT</a></li>
+          <li><a href="/privacy/nyc-subway.html">New York Subway</a></li>
+          <li><a href="/privacy/snaptext-ai.html">SnapText AI</a></li>
+          <li><a href="/privacy/universe-alerts.html">Universe Alerts</a></li>
+          <li><a href="/privacy/utsav.html">Utsav</a></li>
+          <li><a href="/privacy/artistlane.html">ArtistLane</a></li>
+          <li><a href="/privacy/newspulse.html">NewsPulse</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Studio">
+        <p class="foot-title">Studio</p>
+        <ul>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/support.html">Support my work</a></li>
+          <li><a href="mailto:support@nivarostudios.com">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="foot-note">This site uses no cookies, no analytics and no trackers, and loads
+       nothing from anyone else's servers.</p>
+    <div class="foot-bottom">
+      <p>Copyright &copy; <span data-year>2027</span> <strong>Nivaro Studios</strong>. All rights reserved.</p>
+      <nav aria-label="Legal">
+        <a href="/terms.html">Terms of use</a>
+        <a href="/refunds.html">Refunds</a>
+        <a href="/disclaimer.html">Disclaimer</a>
+      </nav>
+    </div>
   </div>
 </footer>
+<!-- footer:end -->
 
-<script>
-  var root = document.documentElement;
-
-  /* Theme toggle. Reads the OS preference when nothing has been chosen yet. */
-  var btn = document.getElementById('theme');
-  btn.addEventListener('click', function () {
-    var dark = root.dataset.theme
-      ? root.dataset.theme === 'dark'
-      : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var next = dark ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('nivaro-theme', next); } catch (e) { /* private mode */ }
-  });
-
-  /* Hairline under the bar only once the page has moved. */
-  var bar = document.getElementById('topbar');
-  var onScroll = function () { bar.classList.toggle('stuck', window.scrollY > 8); };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /*
-   * Show what was actually asked for. Written with textContent, never innerHTML:
-   * the path comes from the address bar, so treating it as markup would let a
-   * crafted link inject into this page.
-   */
-  try {
-    var path = location.pathname + location.search;
-    if (path && path !== '/404.html' && path !== '/') {
-      document.getElementById('nf-url').textContent = path.slice(0, 120);
-      document.getElementById('nf-path').hidden = false;
-    }
-  } catch (e) { /* leave it hidden */ }
-</script>
+<script src="/js/site.js" defer></script>
+<script src="/js/404.js" defer></script>
 
 </body>
 </html>

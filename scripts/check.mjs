@@ -13,6 +13,7 @@
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
+import { FOOT_END, FOOT_START, HEAD_END, HEAD_START, blockIn, footer, header, sameChrome } from './chrome.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const fail = [];
@@ -41,7 +42,7 @@ walk('');
  */
 const STYLESHEET = readFileSync(join(ROOT, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const STYLED = new Set([...STYLESHEET.matchAll(/\.([a-zA-Z][\w-]*)/g)].map((m) => m[1]));
-const RUNTIME_CLASSES = new Set(['js', 'in', 'playing', 'stuck',
+const RUNTIME_CLASSES = new Set(['js', 'ready', 'in', 'above', 'playing', 'stuck',
                                  'd0', 'd1', 'd2', 'd3', 'd4', 'd5']);
 
 for (const page of pages) {
@@ -199,6 +200,56 @@ for (const page of pages) {
     if (!existsSync(join(ROOT, target))) {
       fail.push(`${page}: reference does not resolve — ${ref}`);
     }
+  }
+}
+
+/*
+ * Every page carries the shared footer, exactly as chrome.mjs writes it, with
+ * a year that keeps itself current. A hand-edit to one page is how the site
+ * ended up with five different footers, and a page that does not load site.js
+ * would still be saying 2027 in 2030.
+ */
+for (const page of pages) {
+  const html = readFileSync(join(ROOT, page), 'utf8');
+  const foot = blockIn(html, FOOT_START, FOOT_END);
+  if (!foot) fail.push(`${page}: no generated footer`);
+  else if (!sameChrome(foot, footer(page))) fail.push(`${page}: footer is out of date — run \`npm run chrome\``);
+  const head = blockIn(html, HEAD_START, HEAD_END);
+  if (head && !sameChrome(head, header(page))) fail.push(`${page}: header is out of date — run \`npm run chrome\``);
+  if (!/<script src="[^"]*js\/site\.js" defer>/.test(html)) fail.push(`${page}: does not load js/site.js, so its footer year would freeze`);
+  const outside = html.replace(foot ?? '', '').match(/(?:&copy;|©)\s*20\d\d Nivaro/);
+  if (outside) fail.push(`${page}: a second, hard-coded copyright line`);
+}
+
+/*
+ * Text contrast of the colour pairs introduced with the card tints and the
+ * dark footer, in both themes. 4.5:1 is the WCAG AA line for body text.
+ */
+{
+  const tokens = (block) => Object.fromEntries(
+    [...block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2]]));
+  const light = tokens(STYLESHEET.match(/:root \{([^}]*--live-border[^}]*)\}/)[1]);
+  const dark = { ...light, ...tokens(STYLESHEET.match(/:root\[data-theme="dark"\] \{([^}]*--live-border[^}]*)\}/)[1]) };
+  const lum = (hex) => [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => {
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  for (const [theme, t] of [['light', light], ['dark', dark]]) {
+    const pairs = [1, 2, 3, 4].flatMap((n) => [[`t${n}-ink`, `t${n}`], ['text', `t${n}`]]);
+    pairs.push(['ink-text', 'ink-bg'], ['ink-muted', 'ink-bg'], ['muted', 'bg-deep'], ['muted', 'surface-2'], ['accent', 'bg-deep'],
+               ['on-accent', 'accent'], ['on-accent', 'accent-2']);
+    for (const [fg, bg] of pairs) {
+      if (!t[fg] || !t[bg]) { fail.push(`style.css: --${fg} or --${bg} is missing (${theme})`); continue; }
+      const r = ratio(t[fg], t[bg]);
+      if (r < 4.5) fail.push(`style.css: --${fg} on --${bg} is ${r.toFixed(2)}:1 in the ${theme} theme`);
+    }
+  }
+  for (const m of STYLESHEET.matchAll(/--stat:\s*(#[0-9a-fA-F]{6})/g)) {
+    if (ratio('#ffffff', m[1]) < 4.5) fail.push(`style.css: white on the ${m[1]} stat card is too faint`);
   }
 }
 
